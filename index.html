@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1C1D20">
+<title>ORBiS · No cap, just code and design.</title>
+<meta name="description" content="A technology agency for custom CRM solutions, software development, websites and graphic design.">
+<link rel="stylesheet" href="style.css">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('has-motion')</script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="smooth.js"></script>
+<script defer src="content.js"></script>
+<script defer src="art.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<a href="#home" class="home">ORBiS</a>
+<nav><a href="#services">Services</a><a href="#clients">Clients</a><a href="founder.html">Founder</a></nav>
+<a href="#contact" class="cta">Work With Us</a>
+</header>
+<main>
+<section id="home">
+<div class="hero">
+<div class="mast"><h1>ORBiS</h1><a href="#contact" class="available">Taking up<br>new projects</a></div>
+<div class="intro"><p>We’re a technology agency building custom software, websites, CRM solutions and visual identities for growing businesses.</p>
+<h2>No cap, just<br>code and design.</h2></div>
+<div class="stage">
+<span>Design</span>
+<div class="laptop">
+<div class="lid"><div class="screen">
+<div class="toolbar">Services</div>
+<div id="menu"></div>
+</div></div>
+<div class="base"></div>
+</div>
+<span>Develop & <br>Automate</span>
+</div>
+</div>
+</section>
+<section id="services"><div class="gallery">
+<h2>Our services</h2>
+<div id="panes"></div></div>
+</section>
+<section class="paper" id="clients"><h2>Who we’ve worked with</h2><div id="names"></div></section>
+<section id="contact"><div class="enquiry">
+<h2>Work with us</h2>
+<form action="https://formsubmit.co/keshika0608@gmail.com" method="post">
+<input type="hidden" name="_subject" value="New ORBiS project enquiry">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>Full name<input name="name" autocomplete="name" required pattern=".*[^ ].*" maxlength="100"></label>
+<label>Business name <small>(optional)</small><input name="business" autocomplete="organization" maxlength="120"></label>
+<label>Email address<input name="email" autocomplete="email" type="email" required maxlength="254"></label>
+<label>WhatsApp <small>(optional)</small><input name="whatsapp" type="tel" autocomplete="tel" maxlength="25"></label>
+<label>Service<select name="service" id="category"><option>Help choosing a service</option></select></label>
+<label>Budget <small>(optional)</small><input name="budget" maxlength="60"></label>
+<label class="wide">Project details<textarea name="message" required rows="3" maxlength="1800" placeholder="What would you like to build?" data-lenis-prevent></textarea></label>
+<div class="submit wide"><button type="submit" class="cta" id="send">Submit enquiry</button>
+<small>Sent to ORBiS by email via FormSubmit.</small></div>
+<p class="wide" id="status" role="status"></p>
+</form></div></section>
+</main>
+<dialog aria-labelledby="title" data-lenis-prevent>
+<div class="tools"><span class="home">ORBiS</span><a class="cta" id="ask" href="#contact">Work With Us</a><button id="close" autofocus>Close <span aria-hidden="true">×</span></button></div>
+<div class="detail">
+<div class="cover"><h2 id="title"></h2><div id="print" aria-hidden="true"></div></div>
+<dl></dl>
+</div>
+</dialog>
+</body></html>
