@@ -329,15 +329,14 @@ if (smooth) {
     resolveTarget: (hash) => (hash === '#services' ? getRevealServicesY() : undefined),
   });
 } else {
-  $('a[href="#services"]').onclick = (e) => {
-    e.preventDefault();
-    history.pushState(null, '', '#services');
-    revealServices();
-  };
-}
-
-if (location.hash === '#services') {
-  addEventListener('load', () => requestAnimationFrame(revealServices));
+  const servicesLink = $('a[href="/#services"], a[href="#services"]');
+  if (servicesLink) {
+    servicesLink.onclick = (e) => {
+      e.preventDefault();
+      history.pushState({ orbisSection: '#services' }, '', '/');
+      revealServices();
+    };
+  }
 }
 
 document.fonts.ready.then(() => {

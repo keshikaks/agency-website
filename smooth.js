@@ -140,8 +140,41 @@
     }
   }
 
+  const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+  const normalizePath = (p) => p.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/';
+  const isHomepage = normalizePath(location.pathname) === '/';
+  const initialHash = location.hash;
+
+  if (isHttp && isHomepage && (location.pathname !== '/' || initialHash)) {
+    history.replaceState({ orbisSection: initialHash || '#home' }, '', '/');
+  }
+
   function bindAnchors({ resolveTarget } = {}) {
     anchorResolver = resolveTarget || null;
+
+    const runOnLoad = (fn) => {
+      if (document.readyState === 'complete') {
+        requestAnimationFrame(fn);
+      } else {
+        window.addEventListener('load', () => requestAnimationFrame(fn), { once: true });
+      }
+    };
+
+    if (isHomepage) {
+      const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+      if (initialHash) {
+        runOnLoad(() => {
+          window.ORBiSSmooth?.resize();
+          scrollToHash(initialHash);
+        });
+      } else if (navEntry?.type === 'back_forward' && history.state?.orbisSection) {
+        const target = history.state.orbisSection;
+        runOnLoad(() => {
+          window.ORBiSSmooth?.resize();
+          scrollToHash(target, { immediate: true });
+        });
+      }
+    }
 
     document.addEventListener('click', (e) => {
       const link = e.target.closest('a[href]');
@@ -154,29 +187,44 @@
       } catch {
         return;
       }
-      if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) {
+      if (url.origin !== location.origin) return;
+      if (normalizePath(url.pathname) !== normalizePath(location.pathname)) {
         return;
       }
-      const hash = url.hash;
-      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (!target) return;
+
+      const targetSection = url.hash || (isHomepage ? '#home' : '');
+      if (!targetSection) return;
+
+      const id = decodeURIComponent(targetSection.slice(1));
+      const target = document.getElementById(id);
+      if (!target && targetSection !== '#home') return;
 
       e.preventDefault();
-      if (location.hash !== hash) {
-        history.pushState(null, '', hash);
+      const cleanUrl = isHomepage ? '/' : normalizePath(location.pathname);
+      const currentSection = history.state?.orbisSection || '#home';
+      if (isHttp && (currentSection !== targetSection || location.hash || location.pathname !== cleanUrl)) {
+        history.pushState({ orbisSection: targetSection }, '', cleanUrl);
       }
-      scrollToHash(hash);
+      scrollToHash(targetSection);
       if (e.detail === 0) {
-        focusAnchorTarget(hash);
+        focusAnchorTarget(targetSection);
       }
     });
 
-    window.addEventListener('popstate', () => {
-      scrollToHash(location.hash || '#home');
+    window.addEventListener('popstate', (e) => {
+      const section = e.state?.orbisSection || location.hash || (isHomepage ? '#home' : '');
+      if (isHttp && isHomepage && (location.hash || location.pathname !== '/')) {
+        history.replaceState({ orbisSection: section }, '', '/');
+      }
+      if (section) scrollToHash(section);
     });
 
     window.addEventListener('hashchange', () => {
-      scrollToHash(location.hash || '#home');
+      const section = location.hash || (isHomepage ? '#home' : '');
+      if (isHttp && isHomepage && location.hash) {
+        history.replaceState({ orbisSection: section }, '', '/');
+      }
+      if (section) scrollToHash(section);
     });
   }
 
