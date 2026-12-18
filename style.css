@@ -20,7 +20,11 @@ nav{display:flex;gap:4vw}
 .mast,.intro,.stage{display:flex;align-items:center}
 .mast{padding-left:11%;gap:6%}
 h1{font:400 23cqw/.87 var(--serif);letter-spacing:-.065em}
-.available{align-self:flex-end;font:2cqw/1.1 var(--serif);color:var(--sun);margin-bottom:1.6cqw}
+.available{display:inline-flex;align-items:center;gap:clamp(7px,.9cqw,10px);align-self:flex-end;font:2cqw/1.1 var(--serif);color:var(--sun);margin-bottom:1.6cqw}
+.available-dot{position:relative;width:8px;height:8px;flex-shrink:0}
+.available-dot::before,.available-dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--sun)}
+.available-dot::after{opacity:0;animation:available-ripple 2s ease-out infinite}
+@keyframes available-ripple{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.5);opacity:0}}
 .intro{gap:4%;justify-content:center;margin:2.2cqw 0 3.8cqw}
 .intro p{font-size:1.68cqw;text-align:right;max-width:26%;line-height:1.27}
 .intro h2{font:7.55cqw/.94 var(--serif);letter-spacing:-.046em}
@@ -51,7 +55,7 @@ nav{order:3;width:100%;justify-content:space-around;margin-top:13px}
 .hero{width:min(92vw,510px)}
 .mast{padding-left:1%;gap:5%}
 h1{font-size:28cqw}
-.available{font-size:3.4cqw}
+.available{font-size:3.4cqw;gap:7px}
 .intro{flex-direction:column-reverse;gap:5cqw;margin:5cqw 0 8cqw}
 .intro p{text-align:center;max-width:92%;font-size:max(14px,3.75cqw)}
 .intro h2{text-align:center;font-size:12cqw}
@@ -199,7 +203,16 @@ textarea{margin-top:7px}
  #founders{flex-direction:column;gap:36px}
  .profile{width:min(100%,470px)}
  .portrait{width:min(100%,380px)}
- #contact{padding-top:130px}
+ #contact{padding-top:130px;padding-bottom:84px}
+}
+.back-to-top{position:fixed;right:clamp(20px,3vw,32px);bottom:clamp(20px,3vw,32px);z-index:8;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--bg);display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .28s ease,transform .28s ease,visibility 0s}
+.back-to-top svg{width:20px;height:20px;display:block;transition:transform .22s ease}
+.back-to-top:hover svg{transform:translateY(-2.5px)}
+body.light .back-to-top:focus-visible{outline-color:#855800}
+@media(max-width:760px){
+ .back-to-top{right:16px;bottom:16px;width:40px;height:40px}
+ .back-to-top svg{width:18px;height:18px}
 }
 html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto}
@@ -212,4 +225,4 @@ html.has-motion .hero .mast,html.has-motion .hero .intro,html.has-motion .hero .
 .wordmark{display:inline-block;will-change:transform}
 .word-mask{display:inline-block;overflow:clip;vertical-align:top;padding:.06em .12em .14em .04em;margin:-.06em -.12em -.14em -.04em}
 .word{display:inline-block;will-change:transform,opacity}
-@media(prefers-reduced-motion:reduce){html.has-motion .hero .mast,html.has-motion .hero .intro,html.has-motion .hero .stage{opacity:1}}
+@media(prefers-reduced-motion:reduce){html.has-motion .hero .mast,html.has-motion .hero .intro,html.has-motion .hero .stage{opacity:1}.available-dot::after{animation:none;opacity:0}.back-to-top,.back-to-top.is-visible,.back-to-top:hover svg{transform:none}}

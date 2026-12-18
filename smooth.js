@@ -5,6 +5,7 @@
   let lenis = null;
   let tickerCallback = null;
   let anchorResolver = null;
+  let updateBackToTop = null;
 
   if (window.gsap && window.ScrollTrigger) {
     window.gsap.registerPlugin(window.ScrollTrigger);
@@ -33,6 +34,9 @@
 
     if (window.ScrollTrigger) {
       lenis.on('scroll', window.ScrollTrigger.update);
+    }
+    if (updateBackToTop) {
+      lenis.on('scroll', updateBackToTop);
     }
 
     if (window.gsap) {
@@ -74,6 +78,7 @@
     if (window.ScrollTrigger) {
       window.ScrollTrigger.refresh();
     }
+    updateBackToTop?.();
   }
 
   setupLenis();
@@ -174,6 +179,42 @@
       scrollToHash(location.hash || '#home');
     });
   }
+
+  function initBackToTop() {
+    const button = document.querySelector('.back-to-top');
+    if (!button) return;
+
+    updateBackToTop = () => {
+      const y = lenis ? lenis.animatedScroll : window.scrollY;
+      const dialogOpen = Boolean(document.querySelector('dialog[open]'));
+      const visible = y >= window.innerHeight * 0.8 && !dialogOpen;
+      button.classList.toggle('is-visible', visible);
+      button.inert = !visible;
+    };
+
+    if (lenis) {
+      lenis.on('scroll', updateBackToTop);
+    }
+
+    button.addEventListener('click', () => {
+      scrollTo(0);
+    });
+
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    window.addEventListener('resize', updateBackToTop, { passive: true });
+
+    const dialog = document.querySelector('dialog');
+    if (dialog) {
+      new MutationObserver(updateBackToTop).observe(dialog, {
+        attributes: true,
+        attributeFilter: ['open'],
+      });
+    }
+
+    updateBackToTop();
+  }
+
+  initBackToTop();
 
   window.ORBiSSmooth = {
     get lenis() {
