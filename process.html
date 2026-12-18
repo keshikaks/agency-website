@@ -25,6 +25,8 @@ main{position:relative}
 .words .cta{margin-top:24px}
 .words .cta:hover,.end header .cta:hover{background:white;color:black}
 .end nav a:hover,.end .home:hover{color:#fff}
+.end header .home{color:var(--bg);--wm-dot:var(--bg)}
+.end header .home:hover{--wm-dot:#fff}
 .end nav [aria-current],.end .step{color:#171717}
 .end nav [aria-current]{text-decoration-color:currentColor}
 .art{display:none;container-type:inline-size;width:min(85%,75svh);justify-self:center;position:relative;aspect-ratio:1.25;perspective:1800px;color:#241d12;pointer-events:none}
@@ -35,7 +37,7 @@ main{position:relative}
 .back{inset:0;background:linear-gradient(145deg,#ffca36,#ce7d00)}
 .cover{inset:3% -1% 0;transform-origin:center bottom;background:linear-gradient(140deg,#ffdb68,#ffbb13 55%,#f2a20c);box-shadow:inset 0 .45cqw .2cqw #fff8,inset 0 -.75cqw .4cqw #9c5a00,0 -1cqw 2cqw #43260044}
 .cover:after,.back:after,.sheet:after,.tab:after{content:'';position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' width='150' height='150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.55' d='M0 0h150v150H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.67}
-.stamp{position:absolute;right:4%;bottom:3%;font:5cqw var(--serif);letter-spacing:-.06em}
+.stamp{position:absolute;right:4%;bottom:4%;font:700 3.6cqw/1 'Unbounded',sans-serif;letter-spacing:-.02em;color:var(--bg);--wm-dot:var(--bg)}
 .label{position:absolute;top:34%;left:23%;padding:2cqw 5cqw;font:700 4.6cqw monospace;box-shadow:.3cqw .6cqw 1cqw #632e0044;background:var(--paper);transform:rotate(2deg)}
 .clip{position:absolute;top:-2%;left:15%;width:12%;height:14%;background:linear-gradient(90deg,#111,#424242,#111);border-radius:.7cqw;box-shadow:.4cqw .6cqw .7cqw #0006}
 .clip:after{content:'';position:absolute;inset:-85% 17% 35%;border:.6cqw solid #aaa;border-radius:55% 55% 15% 15%;filter:drop-shadow(.3cqw .3cqw .2cqw #0009)}
@@ -123,7 +125,7 @@ body:not(.run) article{padding:24px 0}
 </style>
 </head>
 <body>
-<header><a class="home" href="/">NiVOV</a>
+<header><a class="home" href="/">N<span class="ni-i"><span class="ni-stem">i</span></span>VOV</a>
 <nav><a href="/">Home</a><a href="/#services">Services</a><a href="/process" aria-current="page">Our Process</a><a href="/#clients">Clients</a></nav>
 <a class="cta" href="/#contact">Work With Us</a></header>
 <main aria-label="Our process">
@@ -143,7 +145,7 @@ body:not(.run) article{padding:24px 0}
 <div class="sheet board live"><div class="bar"><b>Build v1.0</b>Design &amp; Engineering</div><div class="cards"><div>Interface<strong>UI System</strong></div><div>Brand<strong>#FFC928</strong></div><div>Assets<strong>SVG · WebP</strong></div></div><div class="live-ui"><div class="live-card"><i></i><i class="sub"></i><div class="live-pill"></div></div><div class="live-meta"><div class="row"><b>Layout</b><b>Ready</b></div><div class="row"><b>Assets</b><b>Synced</b></div></div></div></div>
 <div class="sheet check"><b>Quality check</b><div class="qa-list"><div><i><span>✓</span></i>Functionality</div><div><i><span>✓</span></i>Visual consistency</div><div><i><span>✓</span></i>Responsiveness</div><div><i><span>✓</span></i>Performance</div><div><i><span>✓</span></i>Client approval</div></div><div class="phone"><div class="phone-bar"></div><strong>Product preview</strong><div class="phone-card"></div><div class="phone-line"></div><div class="phone-line short"></div><div class="phone-btn"></div></div></div>
 <div class="cover"><div class="label">project_final</div><div class="clip"></div></div>
-<div class="stamp">NiVOV</div>
+<div class="stamp">N<span class="ni-i"><span class="ni-stem">i</span></span>VOV</div>
 </div></div>
 <div class="controls" aria-label="Jump to stage"></div>
 </div></main>

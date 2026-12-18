@@ -68,12 +68,11 @@ setInterval(() => {
 
 function splitWordmark(el) {
   if (!el || el.querySelector('.wordmark')) return el?.querySelector('.wordmark') || null;
-  const text = el.textContent;
   const mask = document.createElement('span');
   mask.className = 'wordmark-mask';
   const inner = document.createElement('span');
   inner.className = 'wordmark';
-  inner.textContent = text;
+  inner.append(...el.childNodes);
   mask.append(inner);
   el.replaceChildren(mask);
   return inner;
