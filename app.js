@@ -344,6 +344,9 @@ document.fonts.ready.then(() => {
 window.addEventListener('load', () => {
   smooth?.resize();
 });
+window.addEventListener('orientationchange', () => {
+  setTimeout(() => smooth?.resize(), 180);
+});
 reduced.addEventListener('change', () => {
   initHeroEntrance();
   setupScrollChoreography();
