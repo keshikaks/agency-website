@@ -1,7 +1,7 @@
-ORBiS V6
+NiVOV V6
 
 Extract the ZIP. Open index.html to preview the layout offline.
-For live enquiries, deploy the contents of ORBiS to a web host over HTTPS.
+For live enquiries, deploy the contents of NiVOV to a web host over HTTPS.
 The form action in index.html targets keshika0608@gmail.com via FormSubmit.
 Submit a test from the deployed page and confirm the FormSubmit activation email
 in that inbox. Check spam too. Then verify a second test arrives before launch.
