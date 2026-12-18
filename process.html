@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our process · ORBiS</title>
+<meta name="description" content="Follow an ORBiS project from the first conversation to handover, with a custom CRM as the example.">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{scroll-behavior:auto;--gold:#ffc928;--paper:#faf1dc}
+body{background:#19191a;color:#f7f3e9}
+header{background:transparent;transition:none}
+nav [aria-current]{color:var(--gold)}
+header nav{gap:3.2vw}
+main{position:relative}
+.stageView{min-height:100svh;padding:100px 6vw 65px;display:grid;grid-template-columns:44% 56%;align-items:center}
+.run main{height:550svh}
+.run .stageView{position:sticky;top:0;height:100svh;overflow:hidden}
+.words{display:grid;align-items:center;z-index:2}
+.words article{padding:25px 0}
+.run article{grid-area:1/1}
+.step{font:600 clamp(13px,1.1vw,18px) monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.words h2{font:400 clamp(48px,min(7.2vw,13vh),142px)/.95 var(--serif);letter-spacing:-.055em;margin:.26em 0}
+.words p{max-width:31ch;font-size:clamp(17px,1.48vw,25px);line-height:1.42}
+.words .cta,.end header .cta{background:#191919;color:white}
+.words .cta{margin-top:24px}
+.words .cta:hover,.end header .cta:hover{background:white;color:black}
+.end nav a:hover,.end .home:hover{color:#fff}
+.end nav [aria-current],.end .step{color:#171717}
+.end nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
+.art{display:none;container-type:inline-size;width:min(85%,75svh);justify-self:center;position:relative;aspect-ratio:1.25;perspective:1800px;color:#241d12;pointer-events:none}
+.run .art{display:block}
+.case{position:absolute;inset:20% 1% 0;transform:rotate(-9deg);filter:drop-shadow(0 3cqw 2cqw #0006)}
+.back,.cover,.tab{position:absolute;border-radius:2cqw;background:linear-gradient(125deg,#ffdc62,#eda30a 68%,#c87c03);box-shadow:inset .25cqw .36cqw .3cqw #fff8,inset -.25cqw -.35cqw .3cqw #753e0077}
+.tab{width:32%;height:18%;right:0;top:-8%;transform:skew(-15deg);transform-origin:left bottom;right:2%}
+.back{inset:0;background:linear-gradient(145deg,#ffca36,#ce7d00)}
+.cover{inset:3% -1% 0;transform-origin:center bottom;background:linear-gradient(140deg,#ffdb68,#ffbb13 55%,#f2a20c);box-shadow:inset 0 .45cqw .2cqw #fff8,inset 0 -.75cqw .4cqw #9c5a00,0 -1cqw 2cqw #43260044}
+.cover:after,.back:after,.sheet:after,.tab:after{content:'';position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' width='150' height='150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.55' d='M0 0h150v150H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.67}
+.stamp{position:absolute;right:4%;bottom:3%;font:5cqw var(--serif);letter-spacing:-.06em}
+.label{position:absolute;top:34%;left:23%;padding:2cqw 5cqw;font:700 4.6cqw monospace;box-shadow:.3cqw .6cqw 1cqw #632e0044;background:var(--paper);transform:rotate(2deg)}
+.clip{position:absolute;top:-2%;left:15%;width:12%;height:14%;background:linear-gradient(90deg,#111,#424242,#111);border-radius:.7cqw;box-shadow:.4cqw .6cqw .7cqw #0006}
+.clip:after{content:'';position:absolute;inset:-85% 17% 35%;border:.6cqw solid #aaa;border-radius:55% 55% 15% 15%;filter:drop-shadow(.3cqw .3cqw .2cqw #0009)}
+.sheet{position:absolute;inset:3% 4% 4%;background:linear-gradient(120deg,#fff9e9,#ebdfca);box-shadow:0 1cqw 2cqw #45230066;padding:5cqw;border-radius:.4cqw;font:3.5cqw/1.52 monospace;transform-origin:50% 95%}
+.brief strong{display:block;font:600 5.7cqw monospace;margin-bottom:3cqw}
+.brief em{display:block;font:italic 4.9cqw/1.25 Georgia;margin-top:3cqw}
+.brief mark{background:#ffdb61}
+.code{padding:2cqw 4cqw;background:#232328;color:#fff;font-size:2.8cqw}
+.code b{color:#ffcd36}
+.board{padding:4cqw;font:2.6cqw Sans,sans-serif}
+.bar{display:flex;align-items:center;justify-content:space-between;font-size:2.3cqw}
+.bar b{font:4cqw var(--serif)}
+.cards{display:flex;gap:2cqw;margin:3cqw 0}
+.cards div{flex:1;padding:2cqw;background:#e5dccd;border-radius:1cqw}
+.cards div:first-child{background:#ffc928}
+.cards strong{display:block;font-size:5cqw}
+.row{display:grid;grid-template-columns:1fr 1fr .7fr;padding:1.1cqw;border-top:1px solid #35302555}
+.wire{font-family:monospace;transform:rotate(-3deg);background-color:#f8f0de;background-image:linear-gradient(#6a553018 1px,transparent 1px),linear-gradient(90deg,#6a553018 1px,transparent 1px);background-size:3cqw 3cqw}
+.wire .cards div{background:none;border:.25cqw dashed #645f55}
+.wire .row{color:transparent;background:repeating-linear-gradient(90deg,#766e5c 0 21%,transparent 21% 35%) center/100% .45cqw no-repeat}
+.check{font:italic 4cqw/1.95 Georgia}
+.check b{display:block;font:5cqw var(--serif);margin-bottom:2cqw}
+.check i{display:inline-block;border:.3cqw solid;width:4cqw;height:4cqw;line-height:.4;margin-right:2cqw}
+.check span{font:700 6cqw/.5 Sans}
+.phone{position:absolute;right:6%;top:6%;width:31%;height:86%;border:1.25cqw solid #161618;border-radius:4cqw;box-shadow:1cqw 1cqw 2cqw #0004;background:#fff9eb;padding:4cqw 2cqw;font:2.5cqw Sans}
+.phone strong{display:block;background:#ffc928;padding:2cqw;margin:2cqw 0}
+.controls{display:none}
+.run .controls{position:absolute;bottom:3svh;left:6%;display:flex;gap:1.5vw;align-items:center}
+.controls button{font:500 14px Sans;padding:9px 0;opacity:.65}
+.controls button[aria-current]{opacity:1;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:2px}
+.end .controls button{text-decoration-color:currentColor}
+.controls button:hover{opacity:1}
+.topper{position:fixed;bottom:3%;right:4%;border-radius:50%;width:44px;height:44px;background:var(--gold);color:#191919;z-index:4}
+.end .topper{background:#191919;color:var(--gold)}
+.topper svg{width:50%;vertical-align:middle}
+body:not(.run) header{background:#19191a}
+body:not(.run) .words{grid-column:1/-1}
+body:not(.run) .words .cta{background:var(--gold);color:#111}
+@media(max-width:940px){header{font-size:14px;gap:3vw}header .cta{padding:9px 14px}}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+header nav{gap:0;justify-content:space-between}
+.stageView{grid-template-columns:1fr;grid-template-rows:42% 58%;padding:100px 6vw 55px}
+.words article{padding:0}
+.words h2{font-size:min(12vw,6.6svh);margin:.17em 0}
+.words h2 br{display:none}
+.words p{font-size:clamp(15px,2.1svh,20px);max-width:36ch}
+.art{width:min(78vw,42svh);align-self:center}
+.words .cta{margin-top:10px;padding:7px 18px;font-size:15px}
+.run .controls{bottom:1.6svh;gap:2.4vw}
+.controls button{font-size:clamp(10px,2.95vw,15px)}
+.topper{width:34px;height:34px;bottom:1.6svh}
+body:not(.run) .stageView{display:block}
+body:not(.run) article{padding:24px 0}
+}
+@media(max-width:360px){header nav{font-size:12px}}
+</style>
+</head>
+<body>
+<header><a class="home" href="index.html">ORBiS</a>
+<nav><a href="index.html#home">Home</a><a href="index.html#services">Services</a><a href="index.html#clients">Clients</a><a href="process.html" aria-current="page">Process</a><a href="founder.html">About</a></nav>
+<a class="cta" href="index.html#contact">Work With Us</a></header>
+<main aria-label="Our process">
+<div class="stageView">
+<div class="words">
+<article><div class="step">Discover</div><h2>First, we<br> listen.</h2><p>We ask where work slows down. Say enquiries arrive on WhatsApp and follow-ups get lost in a spreadsheet.</p></article>
+<article><div class="step">Design</div><h2>We give it<br> shape.</h2><p>We sketch a shared inbox. Your team tries the layout and tells us what they need to see at a glance.</p></article>
+<article><div class="step">Develop</div><h2>Now, we<br> build.</h2><p>We connect the inbox to your CRM so each enquiry has an owner, a next step and a reminder.</p></article>
+<article><div class="step">Test</div><h2>We put it<br> to work.</h2><p>We follow a test enquiry from the first message to the final call, on a phone and a laptop.</p></article>
+<article><div class="step">Deliver</div><h2>It’s yours.</h2><p>We launch the CRM, walk your team through it and hand over access and a quick guide.</p><a class="cta" href="index.html#contact">Work With Us</a></article>
+</div>
+<div class="art" aria-hidden="true"><div class="case">
+<div class="tab"></div><div class="back"></div>
+<div class="sheet brief"><strong>brief.txt</strong>Project / Customer enquiries<em>“Can we track every lead<br>and see <mark>who calls next?</mark>”</em></div>
+<div class="sheet board wire"></div>
+<div class="sheet code"><b>onNewEnquiry</b>(lead) {<br> &nbsp; assignOwner(lead)<br> &nbsp; scheduleFollowUp(lead)<br>}</div>
+<div class="sheet board live"><div class="bar"><b>Enquiries</b>Today &nbsp; / &nbsp; My team</div><div class="cards"><div>New leads<strong>12</strong></div><div>Follow-ups<strong>08</strong></div><div>Booked<strong>04</strong></div></div><div class="row"><b>Lead</b><b>Next step</b><b>Owner</b></div><div class="row">Asha<span>Call at 10</span><span>Dev</span></div><div class="row">Ravi<span>Send quote</span><span>Mira</span></div></div>
+<div class="sheet check"><b>Test run</b><i><span>✓</span></i>New enquiry<br><i><span>✓</span></i>Assigned owner<br><i><span>✓</span></i>Reminder sent<div class="phone">My tasks<strong>Call Asha<br>10 AM</strong>Send quote<br>to Ravi</div></div>
+<div class="cover"><div class="label">project_final</div><div class="clip"></div></div>
+<div class="stamp">ORBiS</div>
+</div></div>
+<div class="controls" aria-label="Jump to stage"></div>
+</div></main>
+<button class="topper" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="smooth.js"></script>
+<script>
+(()=>{
+ const $=q=>document.querySelector(q),body=document.body, smooth=window.ORBiSSmooth;
+ const articles=[...document.querySelectorAll('article')],topper=$('.topper');
+ $('.wire').innerHTML=$('.live').innerHTML;
+ const go=y=>smooth?smooth.scrollTo(y,{duration:1.05}):scrollTo({top:y,behavior:'smooth'});
+ topper.onclick=()=>go(0);
+ const showTop=()=>topper.hidden=scrollY<innerHeight*.8;
+ addEventListener('scroll',showTop,{passive:true});
+ if(!window.gsap||!window.ScrollTrigger)return;
+ gsap.registerPlugin(ScrollTrigger);
+ let trigger;
+ const buttons=articles.map((a,i)=>{
+   const btn=document.createElement('button');
+   btn.textContent=a.firstElementChild.textContent;
+   btn.onclick=()=>go(trigger.end*i/4);
+   $('.controls').append(btn);
+   return btn;
+ });
+ const mm=gsap.matchMedia();
+ mm.add('(prefers-reduced-motion:no-preference) and (min-height:530px) and (min-width:320px)',()=>{
+   body.classList.add('run');
+   gsap.set('.cover',{rotationX:-71,transformPerspective:1700});
+   gsap.set('.case',{rotation:-8,yPercent:0});
+   gsap.set('.brief',{rotation:-3,yPercent:-30});
+   gsap.set('.wire,.code,.live,.check',{autoAlpha:0,yPercent:0,scale:.94});
+   gsap.set('.clip,.label,.check span',{autoAlpha:0});
+   gsap.set(articles.slice(1),{autoAlpha:0,y:24});
+   const tl=gsap.timeline({defaults:{ease:'power2.inOut'}});
+   const hide=(q,t)=>tl.to(q,{yPercent:1,rotation:0,scale:.94,autoAlpha:0,duration:.39},t);
+   const lift=(q,t,y,r)=>tl.to(q,{yPercent:y,rotation:r,scale:1,autoAlpha:1,duration:.5},t);
+   articles.slice(1).forEach((a,i)=>{
+     tl.to(articles[i],{autoAlpha:0,y:-20,duration:.45},i+.13)
+       .to(a,{autoAlpha:1,y:0,duration:.44},i+.42)
+       .to('.case',{rotation:[-4,3,-6,-10][i],yPercent:i===3?-15:0,duration:.78},i+.13);
+   });
+   hide('.brief',.16); lift('.wire',.39,-32,-4);
+   hide('.wire',1.16);lift('.code',1.32,-42,-6);lift('.live',1.48,-26,3);
+   hide('.code',2.13);hide('.live',2.17);lift('.check',2.38,-31,-2);
+   tl.to('.check span',{autoAlpha:1,stagger:.09,duration:.06},2.7);
+   hide('.check',3.16);
+   tl.to('.cover',{rotationX:0,duration:.56},3.32)
+     .to('.label,.clip',{autoAlpha:1,duration:.18},3.74)
+     .to(body,{backgroundColor:'#ffc928',color:'#181818',duration:.6},3.24)
+     .to({},{duration:.01},3.99);
+   let prev=-1;
+   function update(p){
+     const i=Math.round(p*4);
+     if(i===prev)return;
+     prev=i;
+     body.classList.toggle('end',i===4);
+     buttons.forEach((b,j)=>{
+       if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+       articles[j].inert=i!==j;
+     });
+   }
+   trigger=ScrollTrigger.create({trigger:'main',animation:tl,start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>update(s.progress)});
+   update(trigger.progress);
+   smooth?.resize();
+   return ()=>{body.classList.remove('run','end');articles.forEach(a=>a.inert=false);requestAnimationFrame(()=>smooth?.resize())}
+ });
+})();
+</script></body></html>
