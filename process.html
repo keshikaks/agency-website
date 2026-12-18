@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Our process · ORBiS</title>
-<meta name="description" content="Follow an ORBiS project from the first conversation to handover, with a custom CRM as the example.">
+<meta name="description" content="Follow an ORBiS project from discovery and design to development, testing and final delivery.">
 <link rel="stylesheet" href="style.css">
 <style>
 :root{scroll-behavior:auto;--gold:#ffc928;--paper:#faf1dc}
@@ -40,28 +40,60 @@ main{position:relative}
 .clip{position:absolute;top:-2%;left:15%;width:12%;height:14%;background:linear-gradient(90deg,#111,#424242,#111);border-radius:.7cqw;box-shadow:.4cqw .6cqw .7cqw #0006}
 .clip:after{content:'';position:absolute;inset:-85% 17% 35%;border:.6cqw solid #aaa;border-radius:55% 55% 15% 15%;filter:drop-shadow(.3cqw .3cqw .2cqw #0009)}
 .sheet{position:absolute;inset:3% 4% 4%;background:linear-gradient(120deg,#fff9e9,#ebdfca);box-shadow:0 1cqw 2cqw #45230066;padding:5cqw;border-radius:.4cqw;font:3.5cqw/1.52 monospace;transform-origin:50% 95%}
-.brief strong{display:block;font:600 5.7cqw monospace;margin-bottom:3cqw}
-.brief em{display:block;font:italic 4.9cqw/1.25 Georgia;margin-top:3cqw}
+.brief strong{display:block;font:600 5.3cqw monospace;margin-bottom:2.2cqw}
+.brief-list{display:grid;grid-template-columns:1fr 1fr;gap:1cqw 2.5cqw;font-size:2.65cqw;line-height:1.35}
+.brief-list div:before{content:'• ';color:#b57b00}
+.brief em{display:block;font:italic 4.5cqw/1.22 Georgia;margin-top:2.4cqw}
 .brief mark{background:#ffdb61}
-.code{padding:2cqw 4cqw;background:#232328;color:#fff;font-size:2.8cqw}
+.code{padding:2cqw 4cqw;background:#232328;color:#fff;font-size:2.75cqw}
 .code b{color:#ffcd36}
 .board{padding:4cqw;font:2.6cqw Sans,sans-serif}
-.bar{display:flex;align-items:center;justify-content:space-between;font-size:2.3cqw}
+.bar{display:flex;align-items:center;justify-content:space-between;font-size:2.2cqw}
 .bar b{font:4cqw var(--serif)}
-.cards{display:flex;gap:2cqw;margin:3cqw 0}
-.cards div{flex:1;padding:2cqw;background:#e5dccd;border-radius:1cqw}
+.cards{display:flex;gap:2cqw;margin:2.4cqw 0}
+.cards div{flex:1;padding:1.8cqw;background:#e5dccd;border-radius:1cqw}
 .cards div:first-child{background:#ffc928}
-.cards strong{display:block;font-size:5cqw}
-.row{display:grid;grid-template-columns:1fr 1fr .7fr;padding:1.1cqw;border-top:1px solid #35302555}
+.cards strong{display:block;font-size:3.2cqw;margin-top:.4cqw}
 .wire{font-family:monospace;transform:rotate(-3deg);background-color:#f8f0de;background-image:linear-gradient(#6a553018 1px,transparent 1px),linear-gradient(90deg,#6a553018 1px,transparent 1px);background-size:3cqw 3cqw}
-.wire .cards div{background:none;border:.25cqw dashed #645f55}
-.wire .row{color:transparent;background:repeating-linear-gradient(90deg,#766e5c 0 21%,transparent 21% 35%) center/100% .45cqw no-repeat}
-.check{font:italic 4cqw/1.95 Georgia}
-.check b{display:block;font:5cqw var(--serif);margin-bottom:2cqw}
-.check i{display:inline-block;border:.3cqw solid;width:4cqw;height:4cqw;line-height:.4;margin-right:2cqw}
-.check span{font:700 6cqw/.5 Sans}
-.phone{position:absolute;right:6%;top:6%;width:31%;height:86%;border:1.25cqw solid #161618;border-radius:4cqw;box-shadow:1cqw 1cqw 2cqw #0004;background:#fff9eb;padding:4cqw 2cqw;font:2.5cqw Sans}
-.phone strong{display:block;background:#ffc928;padding:2cqw;margin:2cqw 0}
+.concept{display:grid;grid-template-columns:1.15fr .85fr;gap:3cqw;margin-top:2.6cqw}
+.wf-box{border:.25cqw dashed #645f55;border-radius:1cqw;padding:2cqw;display:grid;gap:1.6cqw}
+.wf-nav{height:2cqw;border-bottom:.25cqw dashed #645f55;display:flex;justify-content:space-between;align-items:center}
+.wf-nav i,.wf-line{display:block;height:.65cqw;background:#766e5c;border-radius:1cqw}
+.wf-nav i{width:28%}
+.wf-nav i:last-child{width:18%}
+.wf-hero{display:grid;gap:1cqw}
+.wf-line.lg{width:76%;height:1.1cqw;background:#3a342a}
+.wf-line.md{width:54%}
+.wf-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.wf-cols div{height:8cqw;border:.25cqw dashed #645f55;border-radius:.7cqw}
+.spec{display:grid;gap:2cqw;align-content:start}
+.type-sample{border-bottom:.25cqw dashed #645f55;padding-bottom:1.4cqw}
+.type-sample b{font:5.2cqw/1 var(--serif);display:block}
+.type-sample small{font:2.1cqw Sans,sans-serif;color:#5c5446}
+.swatches{display:flex;gap:1.3cqw}
+.swatches i{width:4.4cqw;height:4.4cqw;border-radius:.8cqw;border:.2cqw solid #35302544;display:block}
+.ui-sketch{border:.25cqw dashed #645f55;border-radius:.8cqw;padding:1.4cqw;display:flex;align-items:center;justify-content:space-between}
+.ui-sketch i{display:block;width:50%;height:.8cqw;background:#766e5c;border-radius:1cqw}
+.ui-sketch em{display:block;width:28%;height:2.2cqw;border:.25cqw solid #3a342a;border-radius:2cqw}
+.live-ui{display:grid;grid-template-columns:1.3fr .7fr;gap:2cqw;margin-top:1.4cqw}
+.live-card{background:#f4ead5;border:1px solid #35302526;border-radius:1cqw;padding:2cqw;display:grid;gap:1.1cqw}
+.live-card i{display:block;height:.9cqw;background:#241d12;border-radius:1cqw;width:62%}
+.live-card i.sub{width:85%;height:.65cqw;background:#766e5c}
+.live-pill{width:44%;height:2.4cqw;border-radius:2cqw;background:#19191a}
+.live-meta{display:grid;gap:1.1cqw;align-content:center}
+.row{display:flex;justify-content:space-between;padding:.9cqw 0;border-top:1px solid #35302544;font-size:2.1cqw}
+.check{font:italic 3.3cqw/1.62 Georgia}
+.check b{display:block;font:4.7cqw var(--serif);margin-bottom:1.5cqw}
+.qa-list{width:62%}
+.check i{display:inline-block;border:.28cqw solid;width:3.2cqw;height:3.2cqw;line-height:.42;margin-right:1.5cqw}
+.check span{font:700 4.8cqw/.5 Sans}
+.phone{position:absolute;right:6%;top:6%;width:31%;height:86%;border:1.25cqw solid #161618;border-radius:4cqw;box-shadow:1cqw 1cqw 2cqw #0004;background:#fff9eb;padding:3cqw 2.2cqw;font:2.2cqw Sans,sans-serif;display:grid;align-content:start;gap:1.6cqw}
+.phone-bar{width:42%;height:.8cqw;background:#16161833;border-radius:1cqw;margin:0 auto .5cqw}
+.phone strong{display:block;background:#ffc928;padding:1.8cqw;border-radius:.8cqw;font-weight:500}
+.phone-card{height:9cqw;border-radius:.8cqw;background:#e8dec9}
+.phone-line{height:.9cqw;background:#1c1d2044;border-radius:1cqw}
+.phone-line.short{width:66%}
+.phone-btn{height:3cqw;width:54%;background:#1c1d20;border-radius:2cqw;margin-top:.6cqw}
 .controls{display:none}
 .run .controls{position:absolute;bottom:3svh;left:6%;display:flex;gap:1.5vw;align-items:center}
 .controls button{font:500 14px Sans;padding:9px 0;opacity:.65}
@@ -97,19 +129,19 @@ body:not(.run) article{padding:24px 0}
 <main aria-label="Our process">
 <div class="stageView">
 <div class="words">
-<article><div class="step">Discover</div><h2>First, we<br> listen.</h2><p>We ask where work slows down. Say enquiries arrive on WhatsApp and follow-ups get lost in a spreadsheet.</p></article>
-<article><div class="step">Design</div><h2>We give it<br> shape.</h2><p>We sketch a shared inbox. Your team tries the layout and tells us what they need to see at a glance.</p></article>
-<article><div class="step">Develop</div><h2>Now, we<br> build.</h2><p>We connect the inbox to your CRM so each enquiry has an owner, a next step and a reminder.</p></article>
-<article><div class="step">Test</div><h2>We put it<br> to work.</h2><p>We follow a test enquiry from the first message to the final call, on a phone and a laptop.</p></article>
-<article><div class="step">Deliver</div><h2>It’s yours.</h2><p>We launch the CRM, walk your team through it and hand over access and a quick guide.</p><a class="cta" href="index.html#contact">Work With Us</a></article>
+<article><div class="step">Discover</div><h2>First, we<br> listen.</h2><p>We get to know your business, understand your goals and figure out what you actually need.</p></article>
+<article><div class="step">Design</div><h2>We give it<br> shape.</h2><p>We turn your ideas into a clear plan, explore creative directions and refine the details together.</p></article>
+<article><div class="step">Develop</div><h2>Now, we<br> build.</h2><p>We bring the approved concept to life through design, development and thoughtful execution.</p></article>
+<article><div class="step">Test</div><h2>We put it<br> to work.</h2><p>We review every detail, test what we've built and refine it based on your feedback.</p></article>
+<article><div class="step">Deliver</div><h2>It’s yours.</h2><p>We deliver the finished project, hand over everything you need and make sure you're ready to use it.</p><a class="cta" href="index.html#contact">Work With Us</a></article>
 </div>
 <div class="art" aria-hidden="true"><div class="case">
 <div class="tab"></div><div class="back"></div>
-<div class="sheet brief"><strong>brief.txt</strong>Project / Customer enquiries<em>“Can we track every lead<br>and see <mark>who calls next?</mark>”</em></div>
-<div class="sheet board wire"></div>
-<div class="sheet code"><b>onNewEnquiry</b>(lead) {<br> &nbsp; assignOwner(lead)<br> &nbsp; scheduleFollowUp(lead)<br>}</div>
-<div class="sheet board live"><div class="bar"><b>Enquiries</b>Today &nbsp; / &nbsp; My team</div><div class="cards"><div>New leads<strong>12</strong></div><div>Follow-ups<strong>08</strong></div><div>Booked<strong>04</strong></div></div><div class="row"><b>Lead</b><b>Next step</b><b>Owner</b></div><div class="row">Asha<span>Call at 10</span><span>Dev</span></div><div class="row">Ravi<span>Send quote</span><span>Mira</span></div></div>
-<div class="sheet check"><b>Test run</b><i><span>✓</span></i>New enquiry<br><i><span>✓</span></i>Assigned owner<br><i><span>✓</span></i>Reminder sent<div class="phone">My tasks<strong>Call Asha<br>10 AM</strong>Send quote<br>to Ravi</div></div>
+<div class="sheet brief"><strong>brief.txt</strong><div class="brief-list"><div>Business Goals</div><div>Target Audience</div><div>Requirements</div><div>Deliverables</div></div><em>“<mark>What are we building together?</mark>”</em></div>
+<div class="sheet board wire"><div class="bar"><b>Concept Sheet</b>Direction 01</div><div class="concept"><div class="wf-box"><div class="wf-nav"><i></i><i></i></div><div class="wf-hero"><i class="wf-line lg"></i><i class="wf-line md"></i></div><div class="wf-cols"><div></div><div></div></div></div><div class="spec"><div class="type-sample"><b>Aa Bb</b><small>Display &amp; Sans</small></div><div class="swatches"><i style="background:#1c1d20"></i><i style="background:#ffc928"></i><i style="background:#faf1dc"></i></div><div class="ui-sketch"><i></i><em></em></div></div></div></div>
+<div class="sheet code"><b>buildProduct</b>(spec) {<br> &nbsp; craftInterface(spec.design)<br> &nbsp; wireComponents(spec.code)<br> &nbsp; return ship(spec)<br>}</div>
+<div class="sheet board live"><div class="bar"><b>Build v1.0</b>Design &amp; Engineering</div><div class="cards"><div>Interface<strong>UI System</strong></div><div>Brand<strong>#FFC928</strong></div><div>Assets<strong>SVG · WebP</strong></div></div><div class="live-ui"><div class="live-card"><i></i><i class="sub"></i><div class="live-pill"></div></div><div class="live-meta"><div class="row"><b>Layout</b><b>Ready</b></div><div class="row"><b>Assets</b><b>Synced</b></div></div></div></div>
+<div class="sheet check"><b>Quality check</b><div class="qa-list"><div><i><span>✓</span></i>Functionality</div><div><i><span>✓</span></i>Visual consistency</div><div><i><span>✓</span></i>Responsiveness</div><div><i><span>✓</span></i>Performance</div><div><i><span>✓</span></i>Client approval</div></div><div class="phone"><div class="phone-bar"></div><strong>Product preview</strong><div class="phone-card"></div><div class="phone-line"></div><div class="phone-line short"></div><div class="phone-btn"></div></div></div>
 <div class="cover"><div class="label">project_final</div><div class="clip"></div></div>
 <div class="stamp">ORBiS</div>
 </div></div>
@@ -124,7 +156,6 @@ body:not(.run) article{padding:24px 0}
 (()=>{
  const $=q=>document.querySelector(q),body=document.body, smooth=window.ORBiSSmooth;
  const articles=[...document.querySelectorAll('article')],topper=$('.topper');
- $('.wire').innerHTML=$('.live').innerHTML;
  const go=y=>smooth?smooth.scrollTo(y,{duration:1.05}):scrollTo({top:y,behavior:'smooth'});
  topper.onclick=()=>go(0);
  const showTop=()=>topper.hidden=scrollY<innerHeight*.8;
