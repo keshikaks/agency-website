@@ -10,7 +10,7 @@ FormSubmit processes submissions and retains them for 30 days. The recipient
 address is visible in the HTML. You can replace it with the endpoint token
 from the activation email. Never add a mailbox password to the files.
 
-Edit content.js for clients and biography. Portrait and profile links are in founder.html. The original square portrait is centred on a white canvas. Scroll or select Meet the founder to reveal the biography. Edit founder.js and founder.css for motion and layout. GSAP and ScrollTrigger load locally from vendor.
+Edit content.js for clients and services. GSAP, ScrollTrigger and Lenis load locally from vendor.
 The two service entry points use the same names and explanations in content.js.
 art.js contains vector previews. app.js controls scrolling, dialogs and validation.
 style.css controls layout and colour. Font licences are included in fonts/.

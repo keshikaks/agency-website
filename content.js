@@ -1,6 +1,5 @@
 // Add approved client names to the list when available.
 const clients = [];
-const founderBio = "Paven is a web developer and the founder of ORBiS. He builds websites and web applications for businesses, from the pages customers visit to the tools teams use to manage enquiries, bookings and sales.";
 const services = [
   {name:"CRM Solutions", items:[
     "Custom CRM development",
