@@ -11,7 +11,6 @@
 body{background:#19191a;color:#f7f3e9}
 header{background:transparent;transition:none}
 nav [aria-current]{color:var(--gold)}
-header nav{gap:3.2vw}
 main{position:relative}
 .stageView{min-height:100svh;padding:100px 6vw 65px;display:grid;grid-template-columns:44% 56%;align-items:center}
 .run main{height:550svh}
@@ -27,7 +26,7 @@ main{position:relative}
 .words .cta:hover,.end header .cta:hover{background:white;color:black}
 .end nav a:hover,.end .home:hover{color:#fff}
 .end nav [aria-current],.end .step{color:#171717}
-.end nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
+.end nav [aria-current]{text-decoration-color:currentColor}
 .art{display:none;container-type:inline-size;width:min(85%,75svh);justify-self:center;position:relative;aspect-ratio:1.25;perspective:1800px;color:#241d12;pointer-events:none}
 .run .art{display:block}
 .case{position:absolute;inset:20% 1% 0;transform:rotate(-9deg);filter:drop-shadow(0 3cqw 2cqw #0006)}
@@ -75,9 +74,7 @@ main{position:relative}
 body:not(.run) header{background:#19191a}
 body:not(.run) .words{grid-column:1/-1}
 body:not(.run) .words .cta{background:var(--gold);color:#111}
-@media(max-width:940px){header{font-size:14px;gap:3vw}header .cta{padding:9px 14px}}
 @media(max-width:760px),(max-aspect-ratio:9/10){
-header nav{gap:0;justify-content:space-between}
 .stageView{grid-template-columns:1fr;grid-template-rows:42% 58%;padding:100px 6vw 55px}
 .words article{padding:0}
 .words h2{font-size:min(12vw,6.6svh);margin:.17em 0}
@@ -91,12 +88,11 @@ header nav{gap:0;justify-content:space-between}
 body:not(.run) .stageView{display:block}
 body:not(.run) article{padding:24px 0}
 }
-@media(max-width:360px){header nav{font-size:12px}}
 </style>
 </head>
 <body>
 <header><a class="home" href="index.html">ORBiS</a>
-<nav><a href="index.html#home">Home</a><a href="index.html#services">Services</a><a href="index.html#clients">Clients</a><a href="process.html" aria-current="page">Our Process</a><a href="founder.html">About</a></nav>
+<nav><a href="index.html#home">Home</a><a href="index.html#services">Services</a><a href="process.html" aria-current="page">Our Process</a><a href="index.html#clients">Clients</a><a href="founder.html">About</a></nav>
 <a class="cta" href="index.html#contact">Work With Us</a></header>
 <main aria-label="Our process">
 <div class="stageView">

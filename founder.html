@@ -35,11 +35,6 @@ header {
   z-index: 10;
 }
 
-nav [aria-current] {
-  text-decoration: underline 3px var(--sun);
-  text-underline-offset: 6px;
-}
-
 a:hover, .cta:hover, .reveal:hover {
   background: var(--bg);
   color: var(--ink);
@@ -231,9 +226,9 @@ h1 {
   <nav>
     <a href="index.html#home">Home</a>
     <a href="index.html#services">Services</a>
-    <a href="index.html#clients">Clients</a>
     <a href="process.html">Our Process</a>
-    <a href="founder.html">About</a>
+    <a href="index.html#clients">Clients</a>
+    <a href="founder.html" aria-current="page">About</a>
   </nav>
 
   <a class="cta" href="index.html#contact">

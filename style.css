@@ -11,8 +11,10 @@ a:hover{color:var(--sun)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:4px}
 h1,h2,h3,p{margin:0;font-weight:400}
 header{display:flex;align-items:center;gap:5vw;padding:18px 5%;position:fixed;inset:0 0 auto;background:var(--bg);z-index:5;font-weight:500}
-.home{margin-right:auto;font:26px var(--serif);letter-spacing:-.06em}
+.home{margin-right:auto;font:26px var(--serif);letter-spacing:-.06em;white-space:nowrap}
 nav{display:flex;gap:4vw}
+nav a,.cta{white-space:nowrap}
+nav [aria-current]{text-decoration:underline 3px var(--sun);text-underline-offset:6px}
 .cta{display:inline-block;background:var(--sun);color:var(--bg);padding:10px 24px;border-radius:35px;font-weight:500}
 .cta:hover{color:var(--bg);background:var(--ink)}
 #home{min-height:100svh;padding:106px 0 48px;display:grid;place-items:center}
@@ -47,9 +49,14 @@ h1{font:400 23cqw/.87 var(--serif);letter-spacing:-.065em}
 .block h2,dialog h2{font:clamp(35px,5vw,68px)/1.04 var(--serif);letter-spacing:-.04em;margin-bottom:40px}
 h3{font:34px var(--serif);color:var(--ink)}
 body:has(dialog[open]){overflow:clip}
+@media(max-width:940px) and (min-width:761px){
+header{gap:2.6vw}
+nav{gap:2.6vw}
+.cta{padding:10px 18px}
+}
 @media(max-width:760px){
 header{padding:12px 5%;gap:0;flex-wrap:wrap;font-size:14px}
-nav{order:3;width:100%;justify-content:space-around;margin-top:13px}
+nav{order:3;width:100%;justify-content:space-around;margin-top:13px;gap:0}
 .cta{padding:9px 17px}
 :root{scroll-padding-top:100px}
 .hero{width:min(92vw,510px)}
@@ -72,6 +79,7 @@ h1{font-size:28cqw}
 #menu svg{width:6cqw}
 .block{padding:64px 0}
 }
+@media(max-width:360px){nav{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 /* Reversible pinned service gallery */
 #services{height:245vh;height:245svh;background:#25262a}
