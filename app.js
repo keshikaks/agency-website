@@ -164,7 +164,8 @@ let servicesST = null;
 let blackServicesST = null;
 let lightClientsST = null;
 let blackContactST = null;
-let clientsTween = null;
+let clientsMM = null;
+let clientsView = null;
 let contactTl = null;
 
 function getServiceDistance() {
@@ -200,8 +201,249 @@ function syncHeaderTheme() {
   document.body.classList.toggle('light', paperRect.top <= edge && paperRect.bottom > edge);
 }
 
+function renderClientsShowcase() {
+  const container = $('#clients-showcase');
+  if (!container || !clients.length) return null;
+  const client = clients[0];
+
+  const layout = document.createElement('div');
+  layout.className = 'clients-layout';
+
+  const copy = document.createElement('div');
+  copy.className = 'clients-copy';
+
+  const kicker = document.createElement('p');
+  kicker.className = 'clients-kicker';
+  kicker.textContent = 'WHO WE’VE WORKED WITH';
+
+  const nameHeading = document.createElement('h3');
+  nameHeading.className = 'clients-name';
+  const lines = [];
+  for (const word of client.name) {
+    const mask = document.createElement('span');
+    mask.className = 'clients-line-mask';
+    const line = document.createElement('span');
+    line.className = 'clients-line';
+    line.textContent = word;
+    mask.append(line);
+    nameHeading.append(mask);
+    lines.push(line);
+  }
+
+  const service = document.createElement('p');
+  service.className = 'clients-service';
+  service.textContent = client.service;
+
+  const cta = document.createElement('a');
+  cta.className = 'cta clients-cta';
+  cta.href = client.url;
+  cta.target = '_blank';
+  cta.rel = 'noopener noreferrer';
+  cta.innerHTML = 'Visit Website <span aria-hidden="true">↗</span>';
+
+  copy.append(kicker, nameHeading, service, cta);
+
+  const preview = document.createElement('div');
+  preview.className = 'clients-preview';
+
+  const frame = document.createElement('a');
+  frame.className = 'browser-frame';
+  frame.href = client.url;
+  frame.target = '_blank';
+  frame.rel = 'noopener noreferrer';
+  frame.setAttribute('aria-label', `Visit ${client.name.join(' ')} website (opens in a new tab)`);
+
+  const bar = document.createElement('div');
+  bar.className = 'browser-bar';
+  bar.innerHTML =
+    '<div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>' +
+    `<div class="browser-url">${client.domain}</div>` +
+    '<div class="browser-spacer" aria-hidden="true"></div>';
+
+  const viewport = document.createElement('div');
+  viewport.className = 'browser-viewport';
+
+  const shot = document.createElement('img');
+  shot.className = 'browser-shot';
+  shot.alt = `${client.name.join(' ')} website preview`;
+  shot.decoding = 'async';
+
+  const setShotForViewport = (mobile) => {
+    const useMobile = Boolean(mobile && client.mobileShot);
+    const targetSrc = useMobile ? client.mobileShot : client.desktopShot;
+    if (shot.getAttribute('src') !== targetSrc) {
+      shot.src = targetSrc;
+      shot.width = useMobile ? 390 : 1280;
+      shot.height = useMobile ? 2600 : 3800;
+    }
+  };
+  setShotForViewport(matchMedia('(max-width: 767px)').matches);
+  shot.addEventListener('load', () => {
+    if (smooth) smooth.resize();
+    else if (window.ScrollTrigger) ScrollTrigger.refresh();
+  });
+
+  viewport.append(shot);
+  frame.append(bar, viewport);
+  preview.append(frame);
+  layout.append(copy, preview);
+
+  const footer = document.createElement('div');
+  footer.className = 'clients-footer';
+  const leftMeta = document.createElement('span');
+  leftMeta.textContent = client.label;
+  const rightMeta = document.createElement('span');
+  rightMeta.textContent = `${client.name.join(' ').toUpperCase()} • ${client.location.toUpperCase()}`;
+  footer.append(leftMeta, rightMeta);
+
+  container.replaceChildren(layout, footer);
+  return {
+    stage: $('.clients-stage'),
+    introWrap: $('.clients-intro-wrap'),
+    introEl: $('.clients-intro'),
+    kicker,
+    lines,
+    service,
+    cta,
+    frame,
+    viewport,
+    shot,
+    footer,
+    setShotForViewport,
+  };
+}
+
+function setupClientsChoreography() {
+  if (!clientsView) clientsView = renderClientsShowcase();
+  if (!clientsView || !window.gsap || !window.ScrollTrigger) return;
+
+  clientsMM?.revert();
+  const { stage: cStage, introWrap, introEl, kicker, lines, service, cta, frame, viewport, shot, footer, setShotForViewport } = clientsView;
+
+  const getIntroMetrics = () => {
+    const wrapRect = introWrap.getBoundingClientRect();
+    const iw = introEl.offsetWidth || 1;
+    const ih = introEl.offsetHeight || 1;
+    const kr = kicker.getBoundingClientRect();
+    const scale = Math.max(0.14, kr.height / ih);
+    const cx = wrapRect.left + wrapRect.width / 2;
+    const cy = wrapRect.top + wrapRect.height / 2;
+    return {
+      x: kr.left + (iw * scale) / 2 - cx,
+      y: kr.top + kr.height / 2 - cy,
+      scale,
+    };
+  };
+
+  const getShotTravel = () => {
+    const h = shot.offsetHeight || (viewport.clientWidth * (shot.naturalHeight || 3800)) / Math.max(1, shot.naturalWidth || 1280);
+    return -Math.max(0, h - viewport.clientHeight);
+  };
+
+  const buildPinTimeline = (mobile) => {
+    setShotForViewport(mobile);
+
+    gsap.fromTo(
+      introWrap,
+      { autoAlpha: 0, y: 24 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: paper,
+          start: 'top 80%',
+          end: 'top 22%',
+          scrub: true,
+        },
+      }
+    );
+
+    gsap.set(kicker, { autoAlpha: 0 });
+    gsap.set(lines, { yPercent: 112 });
+    gsap.set([service, cta], { autoAlpha: 0, y: mobile ? 14 : 18 });
+    gsap.set(footer, { autoAlpha: 0, y: 12 });
+    gsap.set(shot, { y: 0 });
+    gsap.set(
+      frame,
+      mobile
+        ? { autoAlpha: 0, y: 26, scale: 0.96, rotation: -2 }
+        : { autoAlpha: 0, x: 72, scale: 0.94, rotation: -6 }
+    );
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: paper,
+        start: 'top top',
+        end: () => '+=' + Math.round(mobile ? Math.max(1150, window.innerHeight * 1.85) : Math.max(2200, window.innerHeight * 2.8)),
+        pin: cStage,
+        pinSpacing: true,
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    // Scene 1 (0-20%): Centered heading transitions into small uppercase label
+    tl.to(
+      introEl,
+      {
+        x: () => getIntroMetrics().x,
+        y: () => getIntroMetrics().y,
+        scale: () => getIntroMetrics().scale,
+        duration: 0.16,
+        ease: 'power2.inOut',
+      },
+      0
+    )
+      .to(introEl, { autoAlpha: 0, duration: 0.06, ease: 'power1.out' }, 0.13)
+      .to(kicker, { autoAlpha: 1, duration: 0.06, ease: 'power1.out' }, 0.14)
+
+      // Scene 2 (20-45%): Client name lines, service, CTA, browser mockup, and bottom metadata
+      .to(lines, { yPercent: 0, duration: 0.11, stagger: 0.03, ease: 'power3.out' }, 0.2)
+      .to(service, { autoAlpha: 1, y: 0, duration: 0.11, ease: 'power2.out' }, 0.26)
+      .to(cta, { autoAlpha: 1, y: 0, duration: 0.11, ease: 'power2.out' }, 0.3)
+      .to(
+        frame,
+        mobile
+          ? { autoAlpha: 1, y: 0, scale: 1, rotation: -2, duration: 0.2, ease: 'power3.out' }
+          : { autoAlpha: 1, x: 0, scale: 1, rotation: -4, duration: 0.22, ease: 'power3.out' },
+        0.22
+      )
+      .to(footer, { autoAlpha: 1, y: 0, duration: 0.1, ease: 'power2.out' }, 0.34)
+
+      // Scene 3 (45-85%): Straighten & slightly enlarge browser while scrubbing website preview
+      .to(
+        frame,
+        {
+          rotation: 0,
+          scale: mobile ? 1.015 : 1.035,
+          duration: 0.2,
+          ease: 'power2.inOut',
+        },
+        0.45
+      )
+      .to(shot, { y: getShotTravel, duration: 0.4, ease: 'none' }, 0.45)
+
+      // Scene 4 (85-100%): Brief settle before releasing pin into Work With Us
+      .to({}, { duration: 0.15 }, 0.85);
+  };
+
+  clientsMM = gsap.matchMedia();
+  clientsMM.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
+    buildPinTimeline(false);
+  });
+  clientsMM.add('(prefers-reduced-motion: no-preference) and (max-width: 767px)', () => {
+    buildPinTimeline(true);
+  });
+  clientsMM.add('(prefers-reduced-motion: reduce)', () => {
+    setShotForViewport(matchMedia('(max-width: 767px)').matches);
+    gsap.set([introWrap, introEl, kicker, ...lines, service, cta, frame, shot, footer], { clearProps: 'all' });
+  });
+}
+
 function setupScrollChoreography() {
   if (!window.gsap || !window.ScrollTrigger) {
+    renderClientsShowcase();
     applyServiceProgress(1);
     syncHeaderTheme();
     return;
@@ -213,6 +455,8 @@ function setupScrollChoreography() {
   lightClientsST?.kill();
   blackContactST?.kill();
   servicesST?.kill();
+
+  setupClientsChoreography();
 
   blackServicesST = ScrollTrigger.create({
     trigger: section,
@@ -249,36 +493,16 @@ function setupScrollChoreography() {
   applyServiceProgress(reduced.matches ? 1 : servicesST.progress);
   syncHeaderTheme();
 
-  clientsTween?.scrollTrigger?.kill();
-  clientsTween?.kill();
   contactTl?.scrollTrigger?.kill();
   contactTl?.kill();
 
-  const clientsHeading = $('#clients h2');
   const contactHeading = $('#contact h2');
   const contactItems = [...document.querySelectorAll('#contact form > label, #contact .submit')];
 
   if (reduced.matches) {
-    gsap.set([clientsHeading, contactHeading, ...contactItems], { clearProps: 'all' });
+    gsap.set([contactHeading, ...contactItems], { clearProps: 'all' });
     return;
   }
-
-  clientsTween = gsap.fromTo(
-    clientsHeading,
-    { y: 30, opacity: 0 },
-    {
-      y: 0,
-      opacity: 1,
-      duration: 0.75,
-      ease: 'power3.out',
-      clearProps: 'transform',
-      scrollTrigger: {
-        trigger: '#clients',
-        start: 'top 72%',
-        toggleActions: 'play none none reverse',
-      },
-    }
-  );
 
   contactTl = gsap.timeline({
     paused: true,
@@ -302,6 +526,8 @@ function setupScrollChoreography() {
       { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power2.out', clearProps: 'transform' },
       0.12
     );
+
+  ScrollTrigger.refresh();
 }
 
 function getRevealServicesY() {
@@ -366,8 +592,6 @@ for (const button of panes.children) {
     button.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 16 + 'deg');
   });
 }
-
-$('#names').textContent = clients.join('   ·   ');
 
 const form = $('form');
 const message = $('textarea');

@@ -1,5 +1,16 @@
-// Add approved client names to the list when available.
-const clients = [];
+// Add approved client projects to the list when available.
+const clients = [
+  {
+    name: ['Shyn', 'Signature', 'Salon'],
+    service: 'Web Design & Development',
+    location: 'Erode',
+    url: 'https://www.shynsignaturesalon.com/',
+    domain: 'shynsignaturesalon.com',
+    label: 'FEATURED CLIENT',
+    desktopShot: 'shyn-desktop.webp',
+    mobileShot: 'shyn-mobile.webp',
+  },
+];
 const services = [
   {name:"CRM Solutions", items:[
     "Custom CRM development",
