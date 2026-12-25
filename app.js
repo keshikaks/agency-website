@@ -253,6 +253,9 @@ function renderClientsShowcase() {
   frame.rel = 'noopener noreferrer';
   frame.setAttribute('aria-label', `Visit ${client.name.join(' ')} website (opens in a new tab)`);
 
+  const tilt = document.createElement('div');
+  tilt.className = 'browser-tilt';
+
   const bar = document.createElement('div');
   bar.className = 'browser-bar';
   bar.innerHTML =
@@ -265,26 +268,19 @@ function renderClientsShowcase() {
 
   const shot = document.createElement('img');
   shot.className = 'browser-shot';
-  shot.alt = `${client.name.join(' ')} website preview`;
+  shot.src = client.desktopShot;
+  shot.width = 1920;
+  shot.height = 1200;
+  shot.alt = `${client.name.join(' ')} website hero preview`;
   shot.decoding = 'async';
-
-  const setShotForViewport = (mobile) => {
-    const useMobile = Boolean(mobile && client.mobileShot);
-    const targetSrc = useMobile ? client.mobileShot : client.desktopShot;
-    if (shot.getAttribute('src') !== targetSrc) {
-      shot.src = targetSrc;
-      shot.width = useMobile ? 390 : 1280;
-      shot.height = useMobile ? 2600 : 3800;
-    }
-  };
-  setShotForViewport(matchMedia('(max-width: 767px)').matches);
   shot.addEventListener('load', () => {
     if (smooth) smooth.resize();
     else if (window.ScrollTrigger) ScrollTrigger.refresh();
   });
 
   viewport.append(shot);
-  frame.append(bar, viewport);
+  tilt.append(bar, viewport);
+  frame.append(tilt);
   preview.append(frame);
   layout.append(copy, preview);
 
@@ -306,11 +302,47 @@ function renderClientsShowcase() {
     service,
     cta,
     frame,
-    viewport,
-    shot,
+    tilt,
     footer,
-    setShotForViewport,
   };
+}
+
+function setupBrowserTilt(frame, tilt) {
+  if (!window.gsap || !frame || !tilt || frame.dataset.tiltBound) return;
+  frame.dataset.tiltBound = '1';
+
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+  gsap.set(tilt, { transformPerspective: 1200 });
+
+  const toRotateX = gsap.quickTo(tilt, 'rotationX', { duration: 0.45, ease: 'power3.out' });
+  const toRotateY = gsap.quickTo(tilt, 'rotationY', { duration: 0.45, ease: 'power3.out' });
+  const toScaleX = gsap.quickTo(tilt, 'scaleX', { duration: 0.45, ease: 'power3.out' });
+  const toScaleY = gsap.quickTo(tilt, 'scaleY', { duration: 0.45, ease: 'power3.out' });
+
+  const resetTilt = () => {
+    toRotateX(0);
+    toRotateY(0);
+    toScaleX(1);
+    toScaleY(1);
+  };
+
+  frame.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || reduced.matches || !canHover.matches) return;
+    const r = frame.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+    const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+    toRotateX(-ny * 8);
+    toRotateY(nx * 8);
+    toScaleX(1.025);
+    toScaleY(1.025);
+  });
+
+  frame.addEventListener('pointerleave', resetTilt);
+  frame.addEventListener('blur', resetTilt);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) gsap.set(tilt, { clearProps: 'transform' });
+  });
 }
 
 function setupClientsChoreography() {
@@ -318,7 +350,8 @@ function setupClientsChoreography() {
   if (!clientsView || !window.gsap || !window.ScrollTrigger) return;
 
   clientsMM?.revert();
-  const { stage: cStage, introWrap, introEl, kicker, lines, service, cta, frame, viewport, shot, footer, setShotForViewport } = clientsView;
+  const { stage: cStage, introWrap, introEl, kicker, lines, service, cta, frame, tilt, footer } = clientsView;
+  setupBrowserTilt(frame, tilt);
 
   const getIntroMetrics = () => {
     const wrapRect = introWrap.getBoundingClientRect();
@@ -335,14 +368,7 @@ function setupClientsChoreography() {
     };
   };
 
-  const getShotTravel = () => {
-    const h = shot.offsetHeight || (viewport.clientWidth * (shot.naturalHeight || 3800)) / Math.max(1, shot.naturalWidth || 1280);
-    return -Math.max(0, h - viewport.clientHeight);
-  };
-
   const buildPinTimeline = (mobile) => {
-    setShotForViewport(mobile);
-
     gsap.fromTo(
       introWrap,
       { autoAlpha: 0, y: 24 },
@@ -363,7 +389,6 @@ function setupClientsChoreography() {
     gsap.set(lines, { yPercent: 112 });
     gsap.set([service, cta], { autoAlpha: 0, y: mobile ? 14 : 18 });
     gsap.set(footer, { autoAlpha: 0, y: 12 });
-    gsap.set(shot, { y: 0 });
     gsap.set(
       frame,
       mobile
@@ -375,7 +400,7 @@ function setupClientsChoreography() {
       scrollTrigger: {
         trigger: paper,
         start: 'top top',
-        end: () => '+=' + Math.round(mobile ? Math.max(1150, window.innerHeight * 1.85) : Math.max(2200, window.innerHeight * 2.8)),
+        end: () => '+=' + Math.round(mobile ? Math.max(620, window.innerHeight * 0.9) : Math.max(850, window.innerHeight * 1.1)),
         pin: cStage,
         pinSpacing: true,
         scrub: true,
@@ -383,49 +408,48 @@ function setupClientsChoreography() {
       },
     });
 
-    // Scene 1 (0-20%): Centered heading transitions into small uppercase label
+    // Scene 1 (0-25%): Centered heading transitions into small uppercase label
     tl.to(
       introEl,
       {
         x: () => getIntroMetrics().x,
         y: () => getIntroMetrics().y,
         scale: () => getIntroMetrics().scale,
-        duration: 0.16,
+        duration: 0.2,
         ease: 'power2.inOut',
       },
       0
     )
-      .to(introEl, { autoAlpha: 0, duration: 0.06, ease: 'power1.out' }, 0.13)
-      .to(kicker, { autoAlpha: 1, duration: 0.06, ease: 'power1.out' }, 0.14)
+      .to(introEl, { autoAlpha: 0, duration: 0.08, ease: 'power1.out' }, 0.16)
+      .to(kicker, { autoAlpha: 1, duration: 0.08, ease: 'power1.out' }, 0.17)
 
-      // Scene 2 (20-45%): Client name lines, service, CTA, browser mockup, and bottom metadata
-      .to(lines, { yPercent: 0, duration: 0.11, stagger: 0.03, ease: 'power3.out' }, 0.2)
-      .to(service, { autoAlpha: 1, y: 0, duration: 0.11, ease: 'power2.out' }, 0.26)
-      .to(cta, { autoAlpha: 1, y: 0, duration: 0.11, ease: 'power2.out' }, 0.3)
+      // Scene 2 (25-65%): Client name lines, service, CTA, browser mockup, and bottom metadata
+      .to(lines, { yPercent: 0, duration: 0.16, stagger: 0.04, ease: 'power3.out' }, 0.25)
+      .to(service, { autoAlpha: 1, y: 0, duration: 0.15, ease: 'power2.out' }, 0.33)
+      .to(cta, { autoAlpha: 1, y: 0, duration: 0.15, ease: 'power2.out' }, 0.39)
       .to(
         frame,
         mobile
-          ? { autoAlpha: 1, y: 0, scale: 1, rotation: -2, duration: 0.2, ease: 'power3.out' }
-          : { autoAlpha: 1, x: 0, scale: 1, rotation: -4, duration: 0.22, ease: 'power3.out' },
-        0.22
+          ? { autoAlpha: 1, y: 0, scale: 1, rotation: -2, duration: 0.34, ease: 'power3.out' }
+          : { autoAlpha: 1, x: 0, scale: 1, rotation: -4, duration: 0.36, ease: 'power3.out' },
+        0.28
       )
-      .to(footer, { autoAlpha: 1, y: 0, duration: 0.1, ease: 'power2.out' }, 0.34)
+      .to(footer, { autoAlpha: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0.44)
 
-      // Scene 3 (45-85%): Straighten & slightly enlarge browser while scrubbing website preview
+      // Scene 3 (64-90%): Smoothly straighten browser to resting position
       .to(
         frame,
         {
           rotation: 0,
-          scale: mobile ? 1.015 : 1.035,
-          duration: 0.2,
+          scale: mobile ? 1.01 : 1.02,
+          duration: 0.26,
           ease: 'power2.inOut',
         },
-        0.45
+        0.64
       )
-      .to(shot, { y: getShotTravel, duration: 0.4, ease: 'none' }, 0.45)
 
-      // Scene 4 (85-100%): Brief settle before releasing pin into Work With Us
-      .to({}, { duration: 0.15 }, 0.85);
+      // Scene 4 (90-100%): Brief settle before releasing naturally into Work With Us
+      .to({}, { duration: 0.1 }, 0.9);
   };
 
   clientsMM = gsap.matchMedia();
@@ -436,8 +460,7 @@ function setupClientsChoreography() {
     buildPinTimeline(true);
   });
   clientsMM.add('(prefers-reduced-motion: reduce)', () => {
-    setShotForViewport(matchMedia('(max-width: 767px)').matches);
-    gsap.set([introWrap, introEl, kicker, ...lines, service, cta, frame, shot, footer], { clearProps: 'all' });
+    gsap.set([introWrap, introEl, kicker, ...lines, service, cta, frame, tilt, footer], { clearProps: 'all' });
   });
 }
 

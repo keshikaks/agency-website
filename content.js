@@ -8,7 +8,6 @@ const clients = [
     domain: 'shynsignaturesalon.com',
     label: 'FEATURED CLIENT',
     desktopShot: 'shyn-desktop.webp',
-    mobileShot: 'shyn-mobile.webp',
   },
 ];
 const services = [
