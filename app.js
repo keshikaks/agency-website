@@ -617,8 +617,11 @@ for (const button of panes.children) {
 }
 
 const form = $('form');
+const nameInput = $('input[name="name"]');
 const message = $('textarea');
 const submit = $('#send');
+const statusEl = $('#status');
+let submitting = false;
 
 form.addEventListener('focusin', () => {
   if (contactTl && contactTl.progress() < 1) {
@@ -626,25 +629,61 @@ form.addEventListener('focusin', () => {
   }
 });
 
+nameInput.oninput = () => nameInput.setCustomValidity('');
 message.oninput = () => message.setCustomValidity('');
-form.onsubmit = (e) => {
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (submitting) return;
+
+  if (!nameInput.value.trim()) {
+    nameInput.setCustomValidity('Please enter your full name.');
+  }
   if (!message.value.trim()) {
-    e.preventDefault();
     message.setCustomValidity('Please describe your project.');
-    message.reportValidity();
-    return;
   }
-  if (!['http:', 'https:'].includes(location.protocol)) {
-    e.preventDefault();
-    $('#status').textContent = 'Local preview only. Open the site on a web server to send an enquiry.';
-    return;
-  }
+  if (!form.reportValidity()) return;
+
+  const data = new FormData(form);
+  const payload = {
+    name: String(data.get('name') || '').trim(),
+    business: String(data.get('business') || '').trim(),
+    email: String(data.get('email') || '').trim(),
+    whatsapp: String(data.get('whatsapp') || '').trim(),
+    service: String(data.get('service') || '').trim(),
+    budget: String(data.get('budget') || '').trim(),
+    details: String(data.get('message') || '').trim(),
+    website: String(data.get('website') || '').trim(),
+  };
+
+  submitting = true;
   submit.disabled = true;
-  $('#status').textContent = 'Opening FormSubmit…';
-};
+  statusEl.textContent = 'Sending...';
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result || result.success !== true) {
+      throw new Error('Submission failed');
+    }
+    form.reset();
+    statusEl.textContent = "Thanks for reaching out! We'll get back to you soon.";
+  } catch {
+    statusEl.textContent = 'Something went wrong. Please try again.';
+  } finally {
+    submitting = false;
+    submit.disabled = false;
+  }
+});
 
 function restoreForm() {
-  submit.disabled = false;
-  $('#status').textContent = '';
+  if (!submitting) {
+    submit.disabled = false;
+    statusEl.textContent = '';
+  }
 }
 window.addEventListener('pageshow', restoreForm);
